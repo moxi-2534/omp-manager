@@ -56,6 +56,10 @@ pub struct Provider {
     /// The map key under `providers:`; never serialized into the provider body.
     #[serde(skip)]
     pub id: String,
+    /// Set when this entry could not be deserialized; the UI must not offer to
+    /// edit it, because saving the placeholder would overwrite the raw entry.
+    #[serde(skip)]
+    pub parse_error: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -120,7 +124,7 @@ impl ModelsFile {
                     }
                     Err(e) => out.push(Provider {
                         id: id.to_string(),
-                        name: Some(format!("<无法解析: {e}>")),
+                        parse_error: Some(e.to_string()),
                         ..Provider::default()
                     }),
                 }

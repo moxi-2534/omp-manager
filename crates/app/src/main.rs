@@ -537,7 +537,7 @@ fn render_list(
                 .child(
                     Button::new(format!("edit-{id}"))
                         .xsmall()
-                        .disabled(busy)
+                        .disabled(busy || p.parse_error.is_some())
                         .label(i18n::t(Key::Edit))
                         .on_click(cx.listener({
                             let id = id.clone();
@@ -552,7 +552,7 @@ fn render_list(
                 .child(
                     Button::new(format!("copy-{id}"))
                         .xsmall()
-                        .disabled(busy)
+                        .disabled(busy || p.parse_error.is_some())
                         .label(i18n::t(Key::Copy))
                         .on_click(cx.listener({
                             let id = id.clone();
@@ -587,7 +587,12 @@ fn render_list(
                 .border_b_1()
                 .border_color(border)
                 .child(cell(150.0, p.id.clone()))
-                .child(cell(150.0, p.name.clone().unwrap_or_else(|| "—".into())))
+                .child(cell(
+                    150.0,
+                    p.name.clone().unwrap_or_else(|| {
+                        if p.parse_error.is_some() { "（无法解析，只能删除）".into() } else { "—".into() }
+                    }),
+                ))
                 .child(cell(300.0, p.base_url.clone().unwrap_or_else(|| "—".into())))
                 .child(cell(170.0, p.api.clone().unwrap_or_else(|| "—".into())))
                 .child(cell(60.0, p.models.len().to_string()))
