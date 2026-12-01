@@ -119,9 +119,14 @@ fn save_delete_and_rollback_against_real_omp() {
 #[test]
 fn probe_classifies_unauthorized() {
     // A reachable gateway with no credentials: 401 is the expected result.
+    // Unreachable from CI, where this test has nothing to assert.
     match probe::fetch_models("http://192.168.8.6:3425/v1", "sk-definitely-invalid") {
-        Ok(_) => eprintln!("endpoint accepted a bogus key; nothing to assert"),
-        Err(e) => assert_eq!(e, probe::ProbeError::Unauthorized, "got {e:?}"),
+        Ok(_) => eprintln!("skipping: endpoint accepted a bogus key"),
+        Err(probe::ProbeError::Unauthorized) => {}
+        Err(e @ probe::ProbeError::Network(_) | e @ probe::ProbeError::Timeout) => {
+            eprintln!("skipping: endpoint unreachable ({e:?})")
+        }
+        Err(e) => panic!("unexpected probe result: {e:?}"),
     }
 }
 
