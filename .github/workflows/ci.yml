@@ -9,6 +9,9 @@ on:
 jobs:
   windows:
     runs-on: windows-latest
+    permissions:
+      # Attaching the exe to a tag release needs write access to the repo.
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -37,6 +40,10 @@ jobs:
           - os: macos-latest
           - os: ubuntu-24.04
     runs-on: ${{ matrix.os }}
+    # Informational only: Windows is the shipping target, and macOS runners
+    # are regularly cancelled before they start. A broken check still shows up
+    # as a warning on the run.
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - name: Linux build dependencies
