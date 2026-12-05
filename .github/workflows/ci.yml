@@ -14,6 +14,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the previous tag is needed for the changelog compare link
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - uses: pnpm/action-setup@v4
@@ -38,10 +40,32 @@ jobs:
           name: omp-manager-windows-x64
           path: target/release/omp-manager.exe
           if-no-files-found: error
-      - name: Attach to release
+
+      # Everything below runs only for a v* tag.
+      - name: Previous tag
+        id: prev
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          prev=$(git tag --sort=-creatordate | grep -v "^${GITHUB_REF_NAME}$" | head -n1)
+          echo "tag=${prev}" >> "$GITHUB_OUTPUT"
+          echo "previous tag: ${prev:-<none>}"
+      - name: Release notes from CHANGELOG
+        id: notes
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          PREV_TAG: ${{ steps.prev.outputs.tag }}
+        run: node scripts/release-notes.mjs "${GITHUB_REF_NAME}" > release-notes.md
+      - name: Prerelease?
+        id: pre
+        if: startsWith(github.ref, 'refs/tags/')
+        run: echo "value=$(node scripts/release-notes.mjs "${GITHUB_REF_NAME}" --prerelease)" >> "$GITHUB_OUTPUT"
+      - name: Publish release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
+          body_path: release-notes.md
+          prerelease: ${{ steps.pre.outputs.value == 'true' }}
           files: target/release/omp-manager.exe
 
   check:
