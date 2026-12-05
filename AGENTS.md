@@ -1,8 +1,23 @@
 # omp-manager
 
-Desktop manager for [oh-my-pi](https://github.com/can1357/oh-my-pi) (`omp`): profiles, providers, and settings, in one GUI.
+Desktop manager for [oh-my-pi](https://github.com/can1357/oh-my-pi) (`omp`): custom providers in `models.yml`, in one GUI.
 
-The app is a thin shell over the `omp` CLI. It reads state from `omp config list --json`, `omp models --json`, and the `~/.omp` tree, and writes through `omp config`, `models.yml`, and profile directories. It does not reimplement omp's settings schema.
+Tauri 2 + React 19 + Tailwind 4 + shadcn/ui. The backend is a thin command surface over the `omp` CLI: it reads `omp models --json` and the `~/.omp` tree, and writes `models.yml` through a backup → atomic write → `omp` validation → rollback pipeline. It does not reimplement omp's settings schema.
+
+## Layout
+
+- `crates/core` — backend logic with no GUI dependency; all tests live here.
+- `src-tauri` — Tauri commands, window and capabilities.
+- `src` — React frontend; `src/components/ui` holds the shadcn/ui components.
+- `scripts/msvc.bat` — runs a command inside the Visual Studio environment (Git's `link.exe` otherwise shadows MSVC's on PATH).
+
+## Build
+
+```bash
+pnpm install && pnpm build          # frontend; the Rust build embeds dist/
+scripts\msvc.bat cargo test -p omp-manager-core
+scripts\msvc.bat cargo build -p omp-manager
+```
 
 ## Agent skills
 

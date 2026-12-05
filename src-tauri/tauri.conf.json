@@ -1,0 +1,28 @@
+{
+  "productName": "omp-manager",
+  "version": "0.1.0",
+  "identifier": "dev.ompi.manager",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "omp 管理器",
+        "width": 1280,
+        "height": 880
+      }
+    ],
+    "security": {
+      "csp": null
+    },
+    "withGlobalTauri": true
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icons/icon.ico"
+    ]
+  }
+}
