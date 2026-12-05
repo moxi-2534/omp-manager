@@ -4,3 +4,4 @@
 *.bak
 *.bak-*
 src-tauri/gen/
+src-tauri/gen/
