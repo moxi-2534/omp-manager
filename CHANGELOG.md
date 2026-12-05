@@ -7,3 +7,7 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。分类只用 `Added` / `Changed` / `Fixed` / `Removed`。
 
 ## [Unreleased]
+
+### Added
+
+- `AGENTS.md` 记录 changelog 规则：每次提交在 `Unreleased` 下加一行，UI 改动可以攒几处再提交。
