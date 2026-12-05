@@ -1,5 +1,6 @@
 export const i18n = {
   appTitle: "omp 管理器",
+  navProviders: "模型供应商",
   sectionProviders: "模型提供商",
   loading: "读取中…",
   reload: "重新读取",
