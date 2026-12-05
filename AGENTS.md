@@ -19,6 +19,14 @@ scripts\msvc.bat cargo test -p omp-manager-core
 scripts\msvc.bat cargo build -p omp-manager
 ```
 
+## commit
+
+### Edit ChangeLog
+
+Every commit updates `CHANGELOG.md`: add the change under `## [Unreleased]`, using only the `Added` / `Changed` / `Fixed` / `Removed` categories.
+
+Not every change needs a commit — UI work can be batched across several edits — but once you commit, the changelog gets a line. At release time `scripts/release-notes.mjs` turns the `Unreleased` block into the GitHub Release body, so a version with no section fails the release job on purpose.
+
 ## Agent skills
 
 ### Issue tracker
