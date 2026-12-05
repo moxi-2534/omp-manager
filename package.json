@@ -16,6 +16,7 @@
     "@radix-ui/react-separator": "1.2.1",
     "@radix-ui/react-slot": "1.5.1",
     "lucide-react": "1.88.0",
+    "radix-ui": "1.8.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
